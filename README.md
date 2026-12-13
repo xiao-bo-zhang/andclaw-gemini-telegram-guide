@@ -109,6 +109,7 @@
 5. 选择 Telegram，粘贴 BotFather 给的 Token。
 6. 保存并启动连接。
 7. 显示“Telegram · 已连接”就是连上了。
+8. 回到自己机器人的对话，发送 `/status`，核对返回的 Chat ID 是你自己这段对话的。Andclaw 官方说明里，截图等媒体回传受 Chat ID 白名单约束；不要把机器人当公开入口用，也不要把机器人用户名发到公开地方招人试。
 
 ## 八、第一次测试
 
@@ -130,7 +131,8 @@
 - `打开微信`
 - `回到桌面`
 - `打开浏览器，搜索天气预报`
-- `/stop`（停止当前任务）
+- `/status`（查 Agent 是运行中还是空闲、当前任务和 Chat ID；任务忙时也能查）
+- `/stop`（停止当前任务；任务忙时也能发）
 
 指令要具体：一句话说清打开哪个应用、做什么。太模糊的指令（例如“你可以做什么”）它可能长时间思考或乱操作。
 
@@ -148,7 +150,12 @@
 
 - API Key、Bot Token 不进 GitHub、不进截图、不进群聊。
 - 本教程所有凭证位置都用占位说明，没有真实 Key/Token。
-- 如果 Token 已经发到聊天或截图里，去 BotFather 用 `/revoke` 重置，再把新 Token 填回 Andclaw。
+- 如果 Token 已经发到聊天或截图里，按下面重置，旧 Token 立刻作废：
+  1. 打开 Telegram 的 `@BotFather`，发送 `/mybots`。
+  2. 选择你的机器人 → `API Token` → `Revoke current token`。
+  3. BotFather 会发一串新 Token，长按复制，不要截图外发。
+  4. 打开 Andclaw → AI 设置 → 远程连接 → 配置远程连接 → Telegram，把旧 Token 删掉，粘贴新 Token。
+  5. 保存并启动连接，显示“Telegram · 已连接”后，回机器人对话发送 `/status` 验证。
 - 如果 API Key 泄露，去 AI Studio 删除该 Key 并新建。
 - 不要让 Andclaw 操作银行、支付、验证码、密码管理器、私人聊天。
 - 不用时可以在 Andclaw 里停掉远程连接，或关闭无障碍服务。
